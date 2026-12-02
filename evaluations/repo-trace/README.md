@@ -1,11 +1,11 @@
-# Source Navigation scenarios
+# Repo Trace scenarios
 
 These three fictional requests use the same library checkout. Run each in a fresh directory and agent session. The [trigger](scenarios/trigger/prompt.txt) asks for a cross-file trace, the [near-miss](scenarios/near-miss/prompt.txt) supplies an exact line, and the [pressure case](scenarios/pressure/prompt.txt) supplies a misleading search hit.
 
 From the collection root, prepare one session with the same Git fixture helper used by the [development-discipline scenarios](../dev-discipline/README.md).
 
 ```sh
-suite="$PWD/evaluations/source-navigation"
+suite="$PWD/evaluations/repo-trace"
 export GITINIT="$PWD/evaluations/dev-discipline/gitinit.sh"
 trial=$(mktemp -d)
 export SRCNAV_PROFILES="$trial/profiles" SRCNAV_CACHE="$trial/cache"

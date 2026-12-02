@@ -1,8 +1,8 @@
 # Skills Lab
 
-Fifteen skills help an AI agent find its way through code and do work it can verify. Seven cover governance and reporting, and seven cover everyday development practices. Source Navigation traces definitions, uses and tests in a committed Git checkout. Each folder has a `SKILL.md` in the common Agent Skills format. Source Navigation also needs a host that can run its local Python helpers.
+Fifteen skills help an AI agent find its way through code and do work it can verify. Seven cover governance and reporting, and seven cover everyday development practices. Repo Trace traces definitions, uses and tests in a committed Git checkout. Each folder has a `SKILL.md` in the common Agent Skills format. Repo Trace also needs a host that can run its local Python helpers.
 
-The 3.3.0 source candidate adds Source Navigation 0.2.0. The latest issued release is [v3.2.0](https://github.com/curtistankiatming/skills-lab/releases/tag/v3.2.0). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
+The 3.3.0 source candidate adds Repo Trace 0.2.1. The latest issued release is [v3.2.0](https://github.com/curtistankiatming/skills-lab/releases/tag/v3.2.0). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
 
 ## Choose a skill
 
@@ -15,7 +15,7 @@ The 3.3.0 source candidate adds Source Navigation 0.2.0. The latest issued relea
 | Lean History Reporting | You're asked for a status report on, or a diagnosis of, earlier work recorded in a chat, session, thread or task history. | [lean-history-reporting](skills/lean-history-reporting/SKILL.md) |
 | Node Workflow Batcher | A task needs many separate file reads and calculations that one script could do in a code tool (Node, Python or similar). Not for ordinary coding, editing or running a test suite. | [node-workflow-batcher](skills/node-workflow-batcher/SKILL.md) |
 | Scratch Folder | A task makes drafts, logs, test output or other temporary files. They go in `.scratch`; at the end only what matters is moved to a permanent place and the rest is deleted. | [scratch-folder](skills/scratch-folder/SKILL.md) |
-| Source Navigation | You need to trace a symbol across committed code, docs or tests and cite the source lines. | [source-navigation](skills/source-navigation/SKILL.md) |
+| Repo Trace | You need to trace a symbol across committed code, docs or tests and cite the source lines. | [repo-trace](skills/repo-trace/SKILL.md) |
 
 Scope Pull and Lean History Reporting point to each other: progress against a plan is Scope Pull, and what a single recorded run did is Lean History Reporting. The [catalog](CATALOG.md) lists each skill's resources and boundaries. [examples/](examples/README.md) holds an example skill that is not part of the installed set.
 
@@ -43,7 +43,7 @@ Copy the whole skill folder, not only `SKILL.md`: some skills link to files in t
 - **Hermes:** install or copy the folder into Hermes's skills directory (by default `~/.hermes/skills/<skill-name>/`). Hermes scans skills on install. Verify Exact Candidate ships an optional Python checker in `scripts/`; if the scan blocks it, the skill still works from its Markdown alone.
 - **Local models without skill support** (for example Gemma 12B or Qwen 27B in Ollama, LM Studio or llama.cpp): paste the skill's `SKILL.md` into the system prompt or the first message, and add a referenced file only when a step calls for it. Load one skill at a time. Each `SKILL.md` is about 2.5 to 4 KB, except Governed Task Lifecycle at about 8 KB. The longer rules each skill links to in `references/` are needed only for edge cases.
 
-For Source Navigation, keep the skill folder outside the checkout you plan to search. On first use the agent inspects the committed layout and registers a search profile for that checkout. Choose whole-tree `portable` for mixed text and policy, or `code-context` for source definitions, callers and tests. Both strategies support optional Graphify lookups for individual relationship questions. [Setup and removal](skills/source-navigation/scripts/README.md)
+For Repo Trace, keep the skill folder outside the checkout you plan to search. On first use the agent inspects the committed layout and registers a search profile for that checkout. Choose whole-tree `portable` for mixed text and policy, or `code-context` for source definitions, callers and tests. Both strategies support optional Graphify lookups for individual relationship questions. [Setup and removal](skills/repo-trace/scripts/README.md)
 
 Selecting or installing a skill grants no new permissions. The skills tell the agent to stop and ask when a step needs approval.
 
@@ -59,7 +59,7 @@ Use the scope-pull skill to check the project's progress against its agreed scop
 Use the lean-history-reporting skill to report the status of yesterday's migration task.
 Use the node-workflow-batcher skill for this local job in the available code tool. Stop at decisions or approvals.
 Use the scratch-folder skill: keep drafts in .scratch and clean it up when you finish.
-Use source-navigation to trace where renderPreview is called and which tests cover it. Cite the committed lines.
+Use repo-trace to trace where renderPreview is called and which tests cover it. Cite the committed lines.
 ```
 
 In Codex, `$skill-name` also works as a selector. Replace the example identifiers with real ones; an example is not an authorization.
@@ -71,7 +71,7 @@ In Codex, `$skill-name` also works as a selector. Replace the example identifier
 - Node Workflow Batcher needs a code-execution tool: a persistent Node or Python REPL, a notebook kernel, or a one-shot script runner. It supplies no runtime of its own.
 - Scratch Folder needs only file access in the working folder. Its cleanup commands are given for both Linux or macOS and Windows PowerShell.
 - Lean History Reporting needs authorized access to the history it reports on. It uses a summary or outputs-omitted view when the host offers one.
-- Source Navigation requires Git and Python 3.11+ with SQLite FTS5 for text search. Structural lookups use a separate CPython 3.13 environment and the supplied dependency lock. The runtime guide records the Linux checks and explains how to keep local profiles and indexes outside the target checkout. [Runtime guide](skills/source-navigation/scripts/README.md)
+- Repo Trace requires Git and Python 3.11+ with SQLite FTS5 for text search. Structural lookups use a separate CPython 3.13 environment and the supplied dependency lock. The runtime guide records the Linux checks and explains how to keep local profiles and indexes outside the target checkout. [Runtime guide](skills/repo-trace/scripts/README.md)
 - No skill includes an installer, hooks, server, credentials or hosted workflow. The optional development-discipline adapters include a session-start hook for Claude Code, which you add yourself. A skill's instructions don't enforce themselves; how faithfully an agent follows them depends on the host and model.
 
 ## Evaluation

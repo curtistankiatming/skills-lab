@@ -1,4 +1,4 @@
-# Adaptable source navigation 0.2.0
+# Repo Trace 0.2.1
 
 Find places to read in a local Git checkout. Supply a seed symbol and a question. Each answer identifies the commit and gives precise source coordinates. Place this directory outside the target repository.
 

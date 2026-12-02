@@ -1,9 +1,9 @@
 ---
-name: source-navigation
-description: Use when tracing where a symbol is defined, used or tested in a committed Git checkout. On first use, inspect the repository and adapt the search profile before querying. For a known line, open the source directly.
+name: repo-trace
+description: Use when tracing a symbol or policy across code, tests or wording in a committed Git checkout. On first use, inspect the repository and adapt the search profile before querying. For a known line, open the source directly.
 ---
 
-# Source navigation
+# Repo Trace
 
 ## First use in a checkout
 

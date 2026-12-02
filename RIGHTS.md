@@ -12,9 +12,9 @@ Keep the copyright and permission notice in all copies or substantial portions. 
 
 The skill bodies and resources keep their source meaning. A licence grant does not provide authority to operate on another repository, adopt a skill into a destination, access credentials, merge, spend or deploy. Host support and operational permissions remain separate from rights to the files.
 
-## Source Navigation selection for 3.3.0
+## Repo Trace selection for 3.3.0
 
-Skills Lab selects the thirteen files from the maintained Source Navigation 0.2.0 archive, SHA-256 `25da603e7da401998042fc81836288d4230a4b99875b58e28f70d2de9a59972a`, under the collection's MIT terms. Update the maintained Source Navigation package first and import its versioned export here. The skill includes its instructions, Python helpers, regression check, dependency lock and file manifests.
+Skills Lab selects the thirteen files from the maintained Repo Trace 0.2.1 archive, SHA-256 `24bfb1af9f061054378804c86bbbcfc66441d919417532c2effc0f0b131aaeeb`, under the collection's MIT terms. Version 0.2.1 carries forward the Source Navigation 0.2.0 implementation under the Repo Trace name. Update the maintained Repo Trace package first and import its versioned export here. The skill includes its instructions, Python helpers, regression check, dependency lock and file manifests.
 
 Graphify is an optional, separately installed dependency. The lock pins the Python distribution `graphifyy` at 0.9.119 and lists the allowed distribution hashes. Its upstream metadata declares Apache-2.0 and its NOTICE credits Safi Shamsi and the Graphify contributors, with retained MIT terms for earlier contributions. The collection contains the integration code and lock. Graphify and the other installed packages carry their own licences and notices. [Graphify 0.9.119](https://pypi.org/project/graphifyy/0.9.119/)
 

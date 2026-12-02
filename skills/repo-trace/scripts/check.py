@@ -1,4 +1,4 @@
-"""Run source-navigation integration checks against a disposable local Git repository."""
+"""Run Repo Trace integration checks against a disposable local Git repository."""
 import argparse
 import json
 import os
