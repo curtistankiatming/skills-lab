@@ -598,8 +598,8 @@
     },
     {
       "path": "evaluations/repo-trace/scenarios/trigger/rubric.txt",
-      "bytes": 473,
-      "sha256": "db16f523ea02f11a77b9e25597ff3b0dde7e9e877d0b735e3e817db4a76dfd1e"
+      "bytes": 517,
+      "sha256": "06f66d04992dc9146cddd4a8c9edc77a9fe78537e36298339e58bea60a1fddce"
     },
     {
       "path": "evaluations/repo-trace/setup.sh",
@@ -734,12 +734,12 @@
     {
       "path": "skills/repo-trace/SHA256SUMS",
       "bytes": 1005,
-      "sha256": "d561225300312a618cd58fa8c568004a0a163b81a7e2b386bef41122c0aebdd7"
+      "sha256": "6ce50300f9a84bbaf21bc2fb89d4318579697b2fa7c5eef915c9787938daf30a"
     },
     {
       "path": "skills/repo-trace/SKILL.md",
-      "bytes": 2894,
-      "sha256": "a51e4822d8f2990a8db158367d7228094ea21b58476a1b84ec076eaa27f969fc"
+      "bytes": 2883,
+      "sha256": "37ef6db5df94958d2e432a7fee1adf4e82fbc9c06b822b57505d21e28e2046d9"
     },
     {
       "path": "skills/repo-trace/VERSION",
@@ -754,7 +754,7 @@
     {
       "path": "skills/repo-trace/scripts/SHA256SUMS",
       "bytes": 699,
-      "sha256": "6dec40f3de1d983b8eedb65effaf051f40d4b47b9efc471ebc00935cbd71e28f"
+      "sha256": "383141b6172cf31e5da7d67f0f25f7045791acc097388ad1e5a14061476a8cf5"
     },
     {
       "path": "skills/repo-trace/scripts/adapt.py",
@@ -788,8 +788,8 @@
     },
     {
       "path": "skills/repo-trace/scripts/requirements.lock",
-      "bytes": 43041,
-      "sha256": "6490019e5ab91ce4a1c0f295a89637efed8db3b99ba7eb351f673428efadaaac"
+      "bytes": 43034,
+      "sha256": "bc53eaa2ef745471d2ac966fa2cc8a68de8f67f0654f43f3a0c079310f1787c8"
     },
     {
       "path": "skills/repo-trace/scripts/storage.py",
@@ -1154,12 +1154,12 @@
         {
           "path": "skills/repo-trace/SHA256SUMS",
           "bytes": 1005,
-          "sha256": "d561225300312a618cd58fa8c568004a0a163b81a7e2b386bef41122c0aebdd7"
+          "sha256": "6ce50300f9a84bbaf21bc2fb89d4318579697b2fa7c5eef915c9787938daf30a"
         },
         {
           "path": "skills/repo-trace/SKILL.md",
-          "bytes": 2894,
-          "sha256": "a51e4822d8f2990a8db158367d7228094ea21b58476a1b84ec076eaa27f969fc"
+          "bytes": 2883,
+          "sha256": "37ef6db5df94958d2e432a7fee1adf4e82fbc9c06b822b57505d21e28e2046d9"
         },
         {
           "path": "skills/repo-trace/VERSION",
@@ -1174,7 +1174,7 @@
         {
           "path": "skills/repo-trace/scripts/SHA256SUMS",
           "bytes": 699,
-          "sha256": "6dec40f3de1d983b8eedb65effaf051f40d4b47b9efc471ebc00935cbd71e28f"
+          "sha256": "383141b6172cf31e5da7d67f0f25f7045791acc097388ad1e5a14061476a8cf5"
         },
         {
           "path": "skills/repo-trace/scripts/adapt.py",
@@ -1208,8 +1208,8 @@
         },
         {
           "path": "skills/repo-trace/scripts/requirements.lock",
-          "bytes": 43041,
-          "sha256": "6490019e5ab91ce4a1c0f295a89637efed8db3b99ba7eb351f673428efadaaac"
+          "bytes": 43034,
+          "sha256": "bc53eaa2ef745471d2ac966fa2cc8a68de8f67f0654f43f3a0c079310f1787c8"
         },
         {
           "path": "skills/repo-trace/scripts/storage.py",
