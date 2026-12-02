@@ -3,11 +3,58 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 
 KIT = Path(__file__).resolve().parent
+
+
+def check_installed_state(work, repo, env, old_profile):
+    """Exercise default locations and a 0.2.1 registration across two independent installs."""
+    env = env.copy()
+    del env["SRCNAV_CACHE"], env["SRCNAV_PROFILES"]
+    env.update(XDG_STATE_HOME=str(work / "state"), XDG_CACHE_HOME=str(work / "cache"),
+               LOCALAPPDATA=str(work / "local"))
+    if os.name == "nt":
+        profiles = work / "local/repo-trace/profiles"
+        cache = work / "local/repo-trace/cache"
+    else:
+        profiles = work / "state/repo-trace/profiles"
+        cache = work / "cache/repo-trace"
+
+    def run(install, script, *options):
+        return json.loads(subprocess.check_output(
+            [sys.executable, install / script, repo, *options], cwd=work, env=env))
+
+    installs = [work / name / "scripts" for name in ("first install", "recopied install")]
+    files = [*KIT.glob("*.py"), KIT / "requirements.lock"]
+    for install in installs:
+        install.mkdir(parents=True)
+        for source in files:
+            shutil.copyfile(source, install / source.name)
+    first, second = installs
+    legacy = first / ".profiles" / old_profile.name
+    legacy.parent.mkdir()
+    shutil.copyfile(old_profile, legacy)
+    original = legacy.read_bytes()
+    status = run(first, "adapt.py")
+    assert status["status"] == "adaptation_required" and not profiles.exists()
+    assert Path(status["profile_path"]) == profiles / old_profile.name
+    assert Path(status["legacy_profile_path"]) == legacy and "--apply" in status["migration_command"]
+    imported = run(first, "adapt.py", "--apply", legacy)
+    assert imported["profile"] == json.loads(original)["profile"]
+    assert run(second, "adapt.py")["profile"] == imported["profile"]
+    cold = run(first, "ask.py", "--seed", "narrowScopeProof", "narrowScopeProof")
+    hot = run(second, "ask.py", "--seed", "narrowScopeProof", "narrowScopeProof")
+    assert cold["files"] and cold["files"] == hot["files"]
+    assert cold["cache"] == "built" and hot["cache"] == "hit" and cache.is_dir()
+    assert legacy.read_bytes() == original and "migration_command" not in run(first, "adapt.py")
+    expected = {source.name for source in files}
+    assert {p.name for p in first.iterdir()} == expected | {".profiles"}
+    assert {p.name for p in second.iterdir()} == expected
+    assert list(legacy.parent.iterdir()) == [legacy]
 
 
 def main():
@@ -152,6 +199,7 @@ def main():
         assert paths(batch("narrowScopeProof")[0]) == expected
         assert not paths(batch("narrowScopeProof", "--include", "elsewhere")[0])
         assert len(paths(query("narrowScopeProof", at=other))) == 4
+        check_installed_state(work, repo, env, Path(adapt()["profile_path"]))
         index_state = set(cache.iterdir())
         Path(adapt()["profile_path"]).unlink()
         first_use(repo)

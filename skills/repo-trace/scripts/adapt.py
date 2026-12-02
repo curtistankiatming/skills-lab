@@ -16,7 +16,7 @@ from storage import GIT_ENV, KIT, checkout_git_dir, checkout_root, external_stat
 
 def profile_path(repo):
     git_dir = checkout_git_dir(repo)
-    directory = external_state_dir(repo, "SRCNAV_PROFILES", KIT / ".profiles", git_dir=git_dir)
+    directory = external_state_dir(repo, "SRCNAV_PROFILES", git_dir=git_dir)
     stat = git_dir.stat()
     identity = [os.path.normcase(repo), os.path.normcase(git_dir)]
     if stat.st_ino:
@@ -70,12 +70,8 @@ def adapt_command(repo, *flags):
     return subprocess.list2cmdline(args) if os.name == "nt" else shlex.join(args)
 
 
-def registered_profile(repo, path):
+def profile_from_record(repo, record):
     """The saved commit is a cheap checkout identity check even if a filesystem reuses inode IDs."""
-    try:
-        record = read_json(path)
-    except FileNotFoundError:
-        return None
     if not isinstance(record, dict) or set(record) != {"anchor_commit", "profile"}:
         raise ValueError("invalid saved profile record; rerun adapt.py with --replace and a selection")
     anchor = record["anchor_commit"]
@@ -86,6 +82,24 @@ def registered_profile(repo, path):
                           input=(anchor + "\n").encode("ascii"), stdout=subprocess.PIPE,
                           env=GIT_ENV, check=True).stdout
     return checked_profile(record["profile"]) if kind == b"commit\n" else None
+
+
+def registered_profile(repo, path):
+    try:
+        record = read_json(path)
+    except FileNotFoundError:
+        return None
+    return profile_from_record(repo, record)
+
+
+def profile_to_apply(repo, path):
+    data = read_json(path)
+    if isinstance(data, dict) and "anchor_commit" in data:
+        profile = profile_from_record(repo, data)
+        if profile is None:
+            raise ValueError("the saved profile's setup commit is absent from this checkout")
+        return profile
+    return checked_profile(data)
 
 
 def load_profile(repo, rev=None):
@@ -138,7 +152,7 @@ def main():
     parser.add_argument("repo", type=Path)
     parser.add_argument("--rev", default="HEAD", help="committed revision to inspect")
     actions = parser.add_mutually_exclusive_group()
-    actions.add_argument("--apply", type=Path, metavar="TEMPLATE.json", help="register the settings from this file")
+    actions.add_argument("--apply", type=Path, metavar="PROFILE.json", help="register a template or saved profile record")
     actions.add_argument("--use-defaults", action="store_true", help="explicitly select full-tree portable text search")
     parser.add_argument("--replace", action="store_true", help="allow replacing the saved selection")
     args = parser.parse_args()
@@ -149,7 +163,7 @@ def main():
     layout = inventory(repo, args.rev)
     status = {"checkout": str(repo), "profile_path": str(path), "inventory": layout}
     if args.apply or args.use_defaults:
-        profile = checked_profile(read_json(args.apply)) if args.apply else {
+        profile = profile_to_apply(repo, args.apply) if args.apply else {
             "schema_version": 1, "strategy": "portable", "include": [], "exclude": []}
         register(path, profile, layout["commit"], args.replace)
         status.update(status="ready", profile=profile)
@@ -158,7 +172,7 @@ def main():
         if profile is not None:
             status.update(status="ready", profile=profile)
         else:
-            replacement = ["--replace"] if path.exists() else []
+            replacement = ["--replace"] if os.path.lexists(path) else []
             if replacement:
                 status["reason"] = "The saved setup commit is absent from this checkout. Inspect and renew the profile."
             status.update(status="adaptation_required", instructions=[
@@ -170,6 +184,10 @@ def main():
                 template={"schema_version": 1, "strategy": "portable", "include": [], "exclude": []},
                 apply_command=adapt_command(repo, "--rev", args.rev, "--apply", "TEMPLATE.json", *replacement),
                 defaults_command=adapt_command(repo, "--rev", args.rev, "--use-defaults", *replacement))
+            legacy = KIT / ".profiles" / path.name
+            if not replacement and not os.environ.get("SRCNAV_PROFILES") and legacy.is_file():
+                status.update(legacy_profile_path=str(legacy),
+                              migration_command=adapt_command(repo, "--rev", args.rev, "--apply", str(legacy)))
     print(json.dumps(status, indent=2))
 
 

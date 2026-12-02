@@ -1,8 +1,12 @@
 # Skills Lab
 
-Fifteen skills help an AI agent find its way through code and do work it can verify. Seven cover governance and reporting, and seven cover everyday development practices. Repo Trace traces definitions, uses and tests in a committed Git checkout. Each folder has a `SKILL.md` in the common Agent Skills format. Repo Trace also needs a host that can run its local Python helpers.
+Fifteen skills help an AI agent do careful, checkable work. The first seven cover governance and reporting. They run a task through Initialize, Validate and Approve, verify exact files against a pinned baseline, merge only a PR the owner approved, check a project against its agreed scope, report on earlier work from its history, batch local tool work into one code call, and keep drafts and temp files in a scratch folder that is cleaned up after the task.
 
-The 3.3.0 source candidate adds Repo Trace 0.2.1. The latest issued release is [v3.2.0](https://github.com/curtistankiatming/skills-lab/releases/tag/v3.2.0). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
+Seven development-discipline skills cover everyday coding. They help an agent design before building, test first, keep work apart from the user's uncommitted changes, check claims before making them, merge carefully, pause before irreversible actions, and write skills properly. The fifteenth skill, Repo Trace, finds where a symbol or policy appears across committed code, tests and wording.
+
+Each skill is a folder with a `SKILL.md` in the common Agent Skills format (only `name` and `description` frontmatter), so the same files work in Claude, Codex, Hermes and plain-prompt local models. To run Repo Trace, the host must also be able to execute Git and Python 3.11+ with SQLite FTS5.
+
+The 3.3.0 source candidate adds Repo Trace 0.2.2. The latest issued release is [v3.2.0](https://github.com/curtistankiatming/skills-lab/releases/tag/v3.2.0). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
 
 ## Choose a skill
 
@@ -71,7 +75,7 @@ In Codex, `$skill-name` also works as a selector. Replace the example identifier
 - Node Workflow Batcher needs a code-execution tool: a persistent Node or Python REPL, a notebook kernel, or a one-shot script runner. It supplies no runtime of its own.
 - Scratch Folder needs only file access in the working folder. Its cleanup commands are given for both Linux or macOS and Windows PowerShell.
 - Lean History Reporting needs authorized access to the history it reports on. It uses a summary or outputs-omitted view when the host offers one.
-- Repo Trace requires Git and Python 3.11+ with SQLite FTS5 for text search. Structural lookups use a separate CPython 3.13 environment and the supplied dependency lock. The runtime guide records the Linux checks and explains how to keep local profiles and indexes outside the target checkout. [Runtime guide](skills/repo-trace/scripts/README.md)
+- Repo Trace requires Git and Python 3.11+ with SQLite FTS5 for text search. Structural lookups use a separate CPython 3.13 environment and the supplied dependency lock. By default, profiles and caches live in per-user directories outside the skill and the target checkout. Replacing the installed skill preserves them when the host retains those directories. [Runtime guide](skills/repo-trace/scripts/README.md)
 - No skill includes an installer, hooks, server, credentials or hosted workflow. The optional development-discipline adapters include a session-start hook for Claude Code, which you add yourself. A skill's instructions don't enforce themselves; how faithfully an agent follows them depends on the host and model.
 
 ## Evaluation

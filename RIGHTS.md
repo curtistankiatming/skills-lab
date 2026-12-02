@@ -14,7 +14,7 @@ The skill bodies and resources keep their source meaning. A licence grant does n
 
 ## Repo Trace selection for 3.3.0
 
-Skills Lab selects the thirteen files from the maintained Repo Trace 0.2.1 archive, SHA-256 `24bfb1af9f061054378804c86bbbcfc66441d919417532c2effc0f0b131aaeeb`, under the collection's MIT terms. Version 0.2.1 carries forward the Source Navigation 0.2.0 implementation under the Repo Trace name. Update the maintained Repo Trace package first and import its versioned export here. The skill includes its instructions, Python helpers, regression check, dependency lock and file manifests.
+Skills Lab selects the thirteen files from the maintained Repo Trace 0.2.2 archive, SHA-256 `796a9456d3a5fadce2c0ae8a65eeea35732f4af61f7f291cbe8a92c5db07873f`, under the collection's MIT terms. Version 0.2.1 carries forward the Source Navigation 0.2.0 implementation under the Repo Trace name. Version 0.2.2 moves default storage to per-user directories and updates the CLI instructions. Update the maintained Repo Trace package first and import its versioned export here. The skill includes its instructions, Python helpers, regression check, dependency lock and file manifests.
 
 Graphify is an optional, separately installed dependency. The lock pins the Python distribution `graphifyy` at 0.9.119 and lists the allowed distribution hashes. Its upstream metadata declares Apache-2.0 and its NOTICE credits Safi Shamsi and the Graphify contributors, with retained MIT terms for earlier contributions. The collection contains the integration code and lock. Graphify and the other installed packages carry their own licences and notices. [Graphify 0.9.119](https://pypi.org/project/graphifyy/0.9.119/)
 

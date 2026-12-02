@@ -7,10 +7,13 @@ description: Use when tracing a symbol or policy across code, tests or wording i
 
 ## First use in a checkout
 
-Run this from the skill folder, substituting the local checkout and the revision being investigated.
+Use the absolute path of this `SKILL.md` supplied by the host and the absolute path of the checkout. The shell examples work from any directory. If each command starts a new shell, supply the same paths again.
 
 ```sh
-python scripts/adapt.py /path/to/checkout --rev HEAD
+skill_file='/absolute/path/to/repo-trace/SKILL.md'
+scripts="$(dirname "$skill_file")/scripts"
+checkout='/absolute/path/to/checkout'
+python3 "$scripts/adapt.py" "$checkout" --rev HEAD
 ```
 
 If the status is `ready`, use the saved profile. If it is `adaptation_required`, complete these steps before the first search.
@@ -20,7 +23,7 @@ If the status is `ready`, use the saved profile. If it is `adaptation_required`,
 3. If the user has supplied a profile template, check its paths against the inventory. Apply that template or create a small JSON profile outside the target checkout. When the general text strategy and whole-tree scope already fit the project, register that explicit choice with `--use-defaults`. Make this routine choice yourself within the user's scope.
 
 ```sh
-python scripts/adapt.py /path/to/checkout --apply /path/to/profile.json
+python3 "$scripts/adapt.py" "$checkout" --apply '/absolute/path/to/profile.json'
 ```
 
 The saved choice applies to subsequent searches in that checkout. To revise a choice, review the layout again and use `--apply /path/to/profile.json --replace`. If a search reports first use, complete the same setup and retry the original question.
@@ -30,9 +33,9 @@ The saved choice applies to subsequent searches in that checkout. To revise a ch
 Use a concrete identifier as the seed. Supply the question and read the returned source at the reported commit.
 
 ```sh
-python scripts/ask.py /path/to/checkout --rev HEAD --seed renderPreview "Where is renderPreview called before saving?"
+python3 "$scripts/ask.py" "$checkout" --rev HEAD --seed renderPreview "Where is renderPreview called before saving?"
 ```
 
 Use `scripts/batch.py` for a JSON array of seed/question objects. Both entry points use the same profile. Additional `--include` and `--exclude` flags narrow a lookup. Use `--related` with the separate Graphify environment for structural evidence when needed. For uncommitted edits, inspect the working tree directly.
 
-When answering, follow connections into the surrounding source and tests. Cite the decisive file and line for each claim. The [runtime guide](scripts/README.md) covers the profile format, setup, cache and removal.
+When answering, follow connections into the surrounding source and tests. Cite the decisive file and line for each claim. The [runtime guide](scripts/README.md) covers Windows commands, profile storage, optional Graphify setup and removal.

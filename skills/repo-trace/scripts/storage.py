@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 KIT = Path(__file__).resolve().parent
 MAX_BLOB = 2 * 1024 * 1024
 MAX_TOTAL = 256 * 1024 * 1024
@@ -49,9 +49,32 @@ def checkout_git_dir(repo):
     return Path(os.fsdecode(raw)).resolve()
 
 
-def external_state_dir(repo, variable, default, *, git_dir=None):
-    """Resolve a state directory outside the checkout and its private or shared metadata."""
-    directory = Path(os.environ.get(variable, default)).expanduser().resolve()
+def user_state_dir(variable):
+    override = os.environ.get(variable)
+    if override:
+        return Path(override).expanduser()
+    profiles = variable == "SRCNAV_PROFILES"
+    if os.name == "nt":
+        root = Path(os.environ.get("LOCALAPPDATA", ""))
+        if not root.is_absolute():
+            root = Path.home() / "AppData" / "Local"
+        return root / "repo-trace" / ("profiles" if profiles else "cache")
+    root = Path(os.environ.get("XDG_STATE_HOME" if profiles else "XDG_CACHE_HOME", ""))
+    if not root.is_absolute():
+        if sys.platform == "darwin":
+            root = Path.home() / "Library" / ("Application Support" if profiles else "Caches")
+        else:
+            root = Path.home() / (".local/state" if profiles else ".cache")
+    directory = root / "repo-trace"
+    return directory / "profiles" if profiles else directory
+
+
+def external_state_dir(repo, variable, *, git_dir=None):
+    """Keep user state outside the installed skill, the checkout and its Git metadata."""
+    directory = user_state_dir(variable).resolve()
+    skill = KIT.parent if KIT.name == "scripts" else KIT
+    if directory.is_relative_to(skill):
+        raise ValueError(f"place {variable} outside the installed skill")
     if KIT.is_relative_to(repo) or directory.is_relative_to(repo):
         raise ValueError(f"place the kit and {variable} outside the target checkout")
     if git_dir is None:
@@ -138,7 +161,7 @@ def selected_for_profile(repo, commit, profile, includes=(), excludes=()):
 
 def snapshot(args, profile):
     repo = checkout_root(args.repo)
-    cache = external_state_dir(repo, "SRCNAV_CACHE", KIT / ".cache")
+    cache = external_state_dir(repo, "SRCNAV_CACHE")
     commit = git(repo, "rev-parse", "--verify", "--end-of-options", args.rev + "^{commit}").decode().strip()
     includes = sorted(set(map(normalize_prefix, args.include)))
     excludes = sorted(set(map(normalize_prefix, args.exclude)))
