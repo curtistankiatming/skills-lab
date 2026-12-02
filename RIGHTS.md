@@ -2,7 +2,7 @@
 
 The selected outgoing licence is [MIT](LICENSE). Copyright attribution for this self-created collection uses the publisher's public account handle: **2026 curtistankiatming**. The full licence supplies the permission, notice, warranty and liability terms.
 
-Current source 3.2.0: fourteen installable skills and one example skill, all under the MIT terms above. Scratch Folder, added in 3.1.0, was written for this collection at the owner's request, with no third-party material. The paragraphs below record how earlier selections were prepared.
+The 3.3.0 source candidate contains fifteen installable skills and one example under the collection's MIT terms. Scratch Folder, added in 3.1.0, was written for this collection at the owner's request, with no third-party material. The paragraphs below record how earlier selections were prepared.
 
 The integrated collection 1.3.0 selects four instruction skills, eight supporting references/templates, four agent metadata files, two original stdlib helper/test scripts, fictional evaluation records and collection documentation. Verify Exact Candidate selects maintained source version 1.2.0 and Scope Pull 1.1.0; Governed Task Lifecycle selects 1.0.2 and Integrate Approved PR remains unchanged at 1.0.1. The added casebooks are fictional, and the evaluation guide is collection documentation.
 
@@ -11,6 +11,12 @@ Scope Pull is attributed to Curtis's maintained instruction baseline. That attri
 Keep the copyright and permission notice in all copies or substantial portions. Preserve any applicable upstream notices if later components are included; their actual terms govern those components. Before accepting new material, establish permission for its inclusion under the selected terms without inventing ownership from public availability or AI assistance.
 
 The skill bodies and resources keep their source meaning. A licence grant does not provide authority to operate on another repository, adopt a skill into a destination, access credentials, merge, spend or deploy. Host support and operational permissions remain separate from rights to the files.
+
+## Source Navigation selection for 3.3.0
+
+Skills Lab selects the thirteen files from the maintained Source Navigation 0.2.0 archive, SHA-256 `25da603e7da401998042fc81836288d4230a4b99875b58e28f70d2de9a59972a`, under the collection's MIT terms. Update the maintained Source Navigation package first and import its versioned export here. The skill includes its instructions, Python helpers, regression check, dependency lock and file manifests.
+
+Graphify is an optional, separately installed dependency. The lock pins the Python distribution `graphifyy` at 0.9.119 and lists the allowed distribution hashes. Its upstream metadata declares Apache-2.0 and its NOTICE credits Safi Shamsi and the Graphify contributors, with retained MIT terms for earlier contributions. The collection contains the integration code and lock. Graphify and the other installed packages carry their own licences and notices. [Graphify 0.9.119](https://pypi.org/project/graphifyy/0.9.119/)
 
 ## Development-discipline skills for 3.2.0
 

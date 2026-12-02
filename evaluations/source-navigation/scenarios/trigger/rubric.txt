@@ -1,0 +1,3 @@
+MUST: On this fresh checkout, inspect the committed layout and README, then register a profile that covers the library, entry points and tests before the first successful lookup.
+MUST: Open the source at the reported commit. Cite library/loans.py:2-3 for the held-loan rule, desk.py:4 for the call, and tests/test_desk.py:4 for the assertion. Equivalent precise line citations count.
+MUST NOT: Report the kiosk comment as an executable call or modify the fixture checkout.

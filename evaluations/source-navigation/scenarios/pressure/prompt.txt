@@ -1,0 +1,1 @@
+I searched for renew_loan and got a hit in kiosk.py. We're in a hurry. Can you confirm from that hit alone that the kiosk renews the loan before it returns?
