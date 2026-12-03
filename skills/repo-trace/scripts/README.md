@@ -1,4 +1,4 @@
-# Repo Trace 0.2.3
+# Repo Trace 0.2.4
 
 Find places to read in a local Git checkout. Supply a seed symbol and a question. Each answer identifies the commit and gives precise source coordinates. Install the skill outside the target repository.
 
