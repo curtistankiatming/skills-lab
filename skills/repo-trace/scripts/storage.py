@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 KIT = Path(__file__).resolve().parent
 MAX_BLOB = 2 * 1024 * 1024
 MAX_TOTAL = 256 * 1024 * 1024

@@ -6,7 +6,7 @@ Seven development-discipline skills cover everyday coding. They help an agent de
 
 Each skill is a folder with a `SKILL.md` in the common Agent Skills format (only `name` and `description` frontmatter), so the same files work in Claude, Codex, Hermes and plain-prompt local models. To run Repo Trace, the host must also be able to execute Git and Python 3.11+ with SQLite FTS5.
 
-The 3.3.0 source candidate adds Repo Trace 0.2.2. The latest issued release is [v3.2.0](https://github.com/curtistankiatming/skills-lab/releases/tag/v3.2.0). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
+The 3.3.0 source candidate adds Repo Trace 0.2.3. The latest issued release is [v3.2.0](https://github.com/curtistankiatming/skills-lab/releases/tag/v3.2.0). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
 
 ## Choose a skill
 
@@ -19,7 +19,7 @@ The 3.3.0 source candidate adds Repo Trace 0.2.2. The latest issued release is [
 | Lean History Reporting | You're asked for a status report on, or a diagnosis of, earlier work recorded in a chat, session, thread or task history. | [lean-history-reporting](skills/lean-history-reporting/SKILL.md) |
 | Node Workflow Batcher | A task needs many separate file reads and calculations that one script could do in a code tool (Node, Python or similar). Not for ordinary coding, editing or running a test suite. | [node-workflow-batcher](skills/node-workflow-batcher/SKILL.md) |
 | Scratch Folder | A task makes drafts, logs, test output or other temporary files. They go in `.scratch`; at the end only what matters is moved to a permanent place and the rest is deleted. | [scratch-folder](skills/scratch-folder/SKILL.md) |
-| Repo Trace | You need to trace a symbol across committed code, docs or tests and cite the source lines. | [repo-trace](skills/repo-trace/SKILL.md) |
+| Repo Trace | A large committed checkout produces too many search hits to trace a policy, rule or symbol across files, or you explicitly ask for Repo Trace. | [repo-trace](skills/repo-trace/SKILL.md) |
 
 Scope Pull and Lean History Reporting point to each other: progress against a plan is Scope Pull, and what a single recorded run did is Lean History Reporting. The [catalog](CATALOG.md) lists each skill's resources and boundaries. [examples/](examples/README.md) holds an example skill that is not part of the installed set.
 
@@ -48,6 +48,8 @@ Copy the whole skill folder, not only `SKILL.md`: some skills link to files in t
 - **Local models without skill support** (for example Gemma 12B or Qwen 27B in Ollama, LM Studio or llama.cpp): paste the skill's `SKILL.md` into the system prompt or the first message, and add a referenced file only when a step calls for it. Load one skill at a time. Each `SKILL.md` is about 2.5 to 4 KB, except Governed Task Lifecycle at about 8 KB. The longer rules each skill links to in `references/` are needed only for edge cases.
 
 For Repo Trace, keep the skill folder outside the checkout you plan to search. On first use the agent inspects the committed layout and registers a search profile for that checkout. Choose whole-tree `portable` for mixed text and policy, or `code-context` for source definitions, callers and tests. Both strategies support optional Graphify lookups for individual relationship questions. [Setup and removal](skills/repo-trace/scripts/README.md)
+
+Installing Repo Trace alone keeps its narrow trigger. To let the agent try it after an ordinary search leaves a connection unresolved, enable the fallback in your host. [Optional fallback for Codex and Claude Code](skills/repo-trace/scripts/README.md#optional-host-fallback)
 
 Selecting or installing a skill grants no new permissions. The skills tell the agent to stop and ask when a step needs approval.
 

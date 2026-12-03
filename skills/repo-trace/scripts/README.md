@@ -1,6 +1,27 @@
-# Repo Trace 0.2.2
+# Repo Trace 0.2.3
 
 Find places to read in a local Git checkout. Supply a seed symbol and a question. Each answer identifies the commit and gives precise source coordinates. Install the skill outside the target repository.
+
+## Optional host fallback
+
+The default skill description directs the agent to Repo Trace for large cross-file investigations where plain search returns too much. For a known line or a few files, the agent opens the source directly. To let the agent reconsider after a focused search leaves a connection unresolved, supply the [host instruction](../references/host-routing.md) at session startup. Installing the skill alone keeps the narrow default.
+
+**Codex.** Copy the paragraph from the host instruction into the consuming project's `AGENTS.md`. Start a new session with the installed skill available. To return to the default, remove that paragraph and start a new session.
+
+**Claude Code with a POSIX shell.** Add the following object to the `hooks.SessionStart` array in your Claude Code settings, alongside any existing entries. The example uses the standard user skill location. For a custom install, set `rule` to the actual absolute path of the installed `references/host-routing.md` and keep the path quoted. The hook prints the instruction when the file exists and is readable.
+
+```json
+{
+  "hooks": [
+    {
+      "type": "command",
+      "command": "rule=\"$HOME/.claude/skills/repo-trace/references/host-routing.md\"; if [ -f \"$rule\" ] && [ -r \"$rule\" ]; then cat \"$rule\"; fi"
+    }
+  ]
+}
+```
+
+Start a new session to use the instruction. To turn it off, remove this hook entry and start a new session. Other SessionStart hooks can continue to run independently.
 
 ## Adapt before the first search
 
@@ -95,6 +116,8 @@ Profiles hold the checkout's chosen strategy and scope. Indexes are disposable. 
 | Windows | `%LOCALAPPDATA%\repo-trace\profiles` | `%LOCALAPPDATA%\repo-trace\cache` |
 
 On Linux and macOS, absolute `XDG_STATE_HOME` and `XDG_CACHE_HOME` values select the base directories for profiles and indexes. Empty or relative values use each platform’s defaults. Windows falls back to `AppData\Local` under the user directory. Set `SRCNAV_PROFILES` or `SRCNAV_CACHE` to override either location. Choose private writable directories outside the skill and target checkout. For a host that discards its session filesystem, use a persistent writable volume to retain state between sessions.
+
+**Upgrading from 0.2.2.** The new version reuses the saved checkout profile. The first lookup builds an index under the new version key. Later lookups with the same inputs reuse that index.
 
 **Upgrading from 0.2.1.** Existing external profiles configured with `SRCNAV_PROFILES` continue to work. For an in-place upgrade, run the new adaptation status command. If it finds a prior install-local profile for this checkout, POSIX shells can use the printed `migration_command`. In PowerShell, capture the status with `$status = py -3 "$scripts/adapt.py" "$checkout" --rev HEAD | ConvertFrom-Json`, then import it with `py -3 "$scripts/adapt.py" "$checkout" --apply $status.legacy_profile_path`. If your installer replaces the whole skill folder, save the old `scripts/.profiles` directory first. Use the filename in the new status output’s `profile_path` to find the saved JSON file. Apply it with `python3 "$scripts/adapt.py" "$checkout" --apply '/absolute/path/to/saved/.profiles/PROFILE.json'`, substituting that filename. The saved setup commit must exist in this checkout. A fresh setup is also available. Old indexes can be discarded.
 

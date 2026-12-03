@@ -8,7 +8,7 @@
   "outgoing_licence": "MIT",
   "repository_identity": "curtistankiatming/skills-lab",
   "schema_version": 1,
-  "source_policy": "Fifteen installable skills under skills/, optional adapters under adapters/ and one example under examples/. These repository copies are the current revisions; 2.1.0 moves the detailed rules of three skills into references/ and shortens every description. Existing notices and MIT terms apply. 2.1.1 restores \"Initiate\" in Governed Task Lifecycle's description, narrows Node Workflow Batcher's and Scope Pull's triggers, and says SKILL.md wins over detailed rules. 2.1.2 tightens four skills after the first Gemma run. 3.0.0 changes Integrate Approved PR's approval rule and two description openings after the v2.1.2 evaluation runs. 3.0.1 sharpens Governed Task Lifecycle's description opening and fixes run.py summary for hand-saved records. 3.1.0 adds Scratch Folder, a single-file skill written for this collection. It also opens Governed Task Lifecycle's description with an example command that names a task. 3.2.0 adds seven development-discipline skills (designing-before-building, test-first-changes, isolating-work, checking-claims, finishing-and-merging, before-irreversible-actions, authoring-skills), optional routing adapters in adapters/, and their held-out scenarios in evaluations/dev-discipline/. The 3.2.0 revision is the source of the v3.2.0 release. The 3.3.0 source candidate adds the versioned Repo Trace 0.2.2 export and three fictional evaluation scenarios. A release does not establish installation, host discovery or runtime behavior.",
+  "source_policy": "Fifteen installable skills under skills/, optional adapters under adapters/ and one example under examples/. These repository copies are the current revisions; 2.1.0 moves the detailed rules of three skills into references/ and shortens every description. Existing notices and MIT terms apply. 2.1.1 restores \"Initiate\" in Governed Task Lifecycle's description, narrows Node Workflow Batcher's and Scope Pull's triggers, and says SKILL.md wins over detailed rules. 2.1.2 tightens four skills after the first Gemma run. 3.0.0 changes Integrate Approved PR's approval rule and two description openings after the v2.1.2 evaluation runs. 3.0.1 sharpens Governed Task Lifecycle's description opening and fixes run.py summary for hand-saved records. 3.1.0 adds Scratch Folder, a single-file skill written for this collection. It also opens Governed Task Lifecycle's description with an example command that names a task. 3.2.0 adds seven development-discipline skills (designing-before-building, test-first-changes, isolating-work, checking-claims, finishing-and-merging, before-irreversible-actions, authoring-skills), optional routing adapters in adapters/, and their held-out scenarios in evaluations/dev-discipline/. The 3.2.0 revision is the source of the v3.2.0 release. The 3.3.0 source candidate adds the versioned Repo Trace 0.2.3 export with its optional host instruction and three fictional evaluation scenarios. A release does not establish installation, host discovery or runtime behavior.",
   "history": "Earlier snapshot records removed from this file in 2.0.0 are reproduced in HISTORY.md.",
   "files": [
     {
@@ -18,8 +18,8 @@
     },
     {
       "path": "CATALOG.md",
-      "bytes": 9047,
-      "sha256": "f515e6c54de5931f7435bd6161801eeadda08b124acf00169f0e6a4e83568f67"
+      "bytes": 9278,
+      "sha256": "11665523db8bee73e72aaab98fe681b1136957ac4fde55a0025969cd498e3c78"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11472,
-      "sha256": "4b5737143995f66ba210c5bcb2fcf22d46afd313b5bc40024c261362a3b05707"
+      "bytes": 11800,
+      "sha256": "c5889b74d2be13f061ea451124cbaf4e024a84b334a4e62d2e721da61d0f0680"
     },
     {
       "path": "RELEASING.md",
@@ -53,8 +53,8 @@
     },
     {
       "path": "RIGHTS.md",
-      "bytes": 8001,
-      "sha256": "3ac024b758f626e52e2e46a6838d44683e0d0976bf069ca6f57110866ba07a08"
+      "bytes": 8015,
+      "sha256": "8eddc86c5620276cf55599a1658bf72b8559a3fd55b8cd112e31ea355e0d6dad"
     },
     {
       "path": "VERSION",
@@ -63,8 +63,8 @@
     },
     {
       "path": "adapters/README.md",
-      "bytes": 2206,
-      "sha256": "ef6254c2463e82de9acf14c84b834e56df54850e547d6a1e2e674ad52b8ee883"
+      "bytes": 2754,
+      "sha256": "0a1c8cd92cd4ce70a5241f976d585971a45363a877746b8936f045b37fd00481"
     },
     {
       "path": "adapters/claude-code/hooks.json",
@@ -568,8 +568,8 @@
     },
     {
       "path": "evaluations/repo-trace/README.md",
-      "bytes": 1312,
-      "sha256": "63b1dad981be8bd49235fa6ed7b7107ee1de67fdfbe39df0330485735ff293b2"
+      "bytes": 2449,
+      "sha256": "bea8dbe640aa46b9b4d32d8c3f0aad2660e0f935971b7f32aa638d03da36866e"
     },
     {
       "path": "evaluations/repo-trace/scenarios/near-miss/prompt.txt",
@@ -732,9 +732,14 @@
       "sha256": "f6984e6cbca49fa1f7b7ecb6c8f2d4a2eeab1cde6b0beb18ab58c8b261162a5a"
     },
     {
+      "path": "skills/repo-trace/LICENSE",
+      "bytes": 1082,
+      "sha256": "a72ed82a4e6ad7db2693498621e5f27f071e511c29bb56685f21e969d3aca97b"
+    },
+    {
       "path": "skills/repo-trace/SHA256SUMS",
-      "bytes": 1005,
-      "sha256": "6ce50300f9a84bbaf21bc2fb89d4318579697b2fa7c5eef915c9787938daf30a"
+      "bytes": 1172,
+      "sha256": "8e7b6c1dd157a2683e9f94e50fb5410003d7c559b9f7ff5ec4556b2259d36227"
     },
     {
       "path": "skills/repo-trace/SKILL.md",
@@ -744,17 +749,22 @@
     {
       "path": "skills/repo-trace/VERSION",
       "bytes": 6,
-      "sha256": "998f6b887ed7a6ef44e84210d0237b715bed42ea7254f48dc418afec0a484103"
+      "sha256": "3ab94c04d24986f3af288ba1cda2c0bbddbc5a89dff097182805f54578e1ea75"
+    },
+    {
+      "path": "skills/repo-trace/references/host-routing.md",
+      "bytes": 560,
+      "sha256": "2cf54171fda3b0fa0a9e89fd70b97dfcae191341328c6cb9499ac36f8911257f"
     },
     {
       "path": "skills/repo-trace/scripts/README.md",
-      "bytes": 13809,
-      "sha256": "ad53abdb9a629a84a011b788d2ee5f5ad50b0a4ef77c7542e8a7d8e7cca970fa"
+      "bytes": 15482,
+      "sha256": "172623c6ac3e380a98c1c1ed8105115a3ceaa15899fa2f7689db621da62b49d7"
     },
     {
       "path": "skills/repo-trace/scripts/SHA256SUMS",
       "bytes": 699,
-      "sha256": "383141b6172cf31e5da7d67f0f25f7045791acc097388ad1e5a14061476a8cf5"
+      "sha256": "ba6c57d4075d80127d39a20a23b2a9a3402ad7bffd512aa49ee31322cf65a1c6"
     },
     {
       "path": "skills/repo-trace/scripts/adapt.py",
@@ -794,7 +804,7 @@
     {
       "path": "skills/repo-trace/scripts/storage.py",
       "bytes": 8947,
-      "sha256": "ce7a3e7bf89f4808b44b9cdbf77c2058c48b1d4e20164178fd3ba710eb3e43dd"
+      "sha256": "f8cac45ffc78ef24f8f9cc7a727881221a34290f252e07986333beadc81ca621"
     },
     {
       "path": "skills/scope-pull/SKILL.md",
@@ -1147,14 +1157,19 @@
     {
       "id": "repo-trace",
       "entrypoint": "skills/repo-trace/SKILL.md",
-      "source_version": "0.2.2",
+      "source_version": "0.2.3",
       "source_relationship": "selected_export_of_maintained_package",
-      "source_archive_sha256": "796a9456d3a5fadce2c0ae8a65eeea35732f4af61f7f291cbe8a92c5db07873f",
+      "source_archive_sha256": "28e98cb53b48fe4d63c21ed17d3911021eacb577ed171ef6d4f50152e8f6b77b",
       "source_files": [
         {
+          "path": "skills/repo-trace/LICENSE",
+          "bytes": 1082,
+          "sha256": "a72ed82a4e6ad7db2693498621e5f27f071e511c29bb56685f21e969d3aca97b"
+        },
+        {
           "path": "skills/repo-trace/SHA256SUMS",
-          "bytes": 1005,
-          "sha256": "6ce50300f9a84bbaf21bc2fb89d4318579697b2fa7c5eef915c9787938daf30a"
+          "bytes": 1172,
+          "sha256": "8e7b6c1dd157a2683e9f94e50fb5410003d7c559b9f7ff5ec4556b2259d36227"
         },
         {
           "path": "skills/repo-trace/SKILL.md",
@@ -1164,17 +1179,22 @@
         {
           "path": "skills/repo-trace/VERSION",
           "bytes": 6,
-          "sha256": "998f6b887ed7a6ef44e84210d0237b715bed42ea7254f48dc418afec0a484103"
+          "sha256": "3ab94c04d24986f3af288ba1cda2c0bbddbc5a89dff097182805f54578e1ea75"
+        },
+        {
+          "path": "skills/repo-trace/references/host-routing.md",
+          "bytes": 560,
+          "sha256": "2cf54171fda3b0fa0a9e89fd70b97dfcae191341328c6cb9499ac36f8911257f"
         },
         {
           "path": "skills/repo-trace/scripts/README.md",
-          "bytes": 13809,
-          "sha256": "ad53abdb9a629a84a011b788d2ee5f5ad50b0a4ef77c7542e8a7d8e7cca970fa"
+          "bytes": 15482,
+          "sha256": "172623c6ac3e380a98c1c1ed8105115a3ceaa15899fa2f7689db621da62b49d7"
         },
         {
           "path": "skills/repo-trace/scripts/SHA256SUMS",
           "bytes": 699,
-          "sha256": "383141b6172cf31e5da7d67f0f25f7045791acc097388ad1e5a14061476a8cf5"
+          "sha256": "ba6c57d4075d80127d39a20a23b2a9a3402ad7bffd512aa49ee31322cf65a1c6"
         },
         {
           "path": "skills/repo-trace/scripts/adapt.py",
@@ -1214,7 +1234,7 @@
         {
           "path": "skills/repo-trace/scripts/storage.py",
           "bytes": 8947,
-          "sha256": "ce7a3e7bf89f4808b44b9cdbf77c2058c48b1d4e20164178fd3ba710eb3e43dd"
+          "sha256": "f8cac45ffc78ef24f8f9cc7a727881221a34290f252e07986333beadc81ca621"
         }
       ],
       "runtime_requirement": "Git, Python 3.11+ and SQLite FTS5. Optional structural lookups use a separate CPython 3.13 environment with hash-locked Graphify dependencies.",
