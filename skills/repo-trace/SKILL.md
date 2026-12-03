@@ -5,9 +5,9 @@ description: Use when tracing a policy, rule or symbol across many documents, co
 
 # Repo Trace
 
-## First use in a checkout
+## Adapt to repo before use
 
-Use the absolute path of this `SKILL.md` supplied by the host and the absolute path of the checkout. The shell examples work from any directory. If each command starts a new shell, supply the same paths again.
+Adapt Repo Trace to each checkout once, then answer every lookup with `ask.py`. Use the absolute paths of this `SKILL.md` and the checkout; supply them again if each command starts a new shell.
 
 ```sh
 skill_file='/absolute/path/to/repo-trace/SKILL.md'
@@ -16,7 +16,7 @@ checkout='/absolute/path/to/checkout'
 python3 "$scripts/adapt.py" "$checkout" --rev HEAD
 ```
 
-If the status is `ready`, use the saved profile. If it is `adaptation_required`, complete these steps before the first search.
+If the status is `ready`, go to Search. If it is `adaptation_required`, complete these steps first.
 
 1. Inspect the returned directory inventory and read the committed README or build manifest. Identify where implementation, documentation and tests live. Use the project layout to choose a profile. Keep the scope broad when future questions may span several directories.
 2. Choose `portable` for documentation, policy or mixed text. Choose `code-context` when source declarations, nearby lines, callers and tests are central. An empty include list covers all eligible files. Keep Graphify optional for individual relationship questions.
@@ -30,7 +30,7 @@ The saved choice applies to subsequent searches in that checkout. To revise a ch
 
 ## Search and verify
 
-Use a concrete identifier as the seed. Supply the question and read the returned source at the reported commit.
+Search with `ask.py`, not plain grep. Use a concrete identifier or literal as the seed. Supply the question and read the returned source at the reported commit.
 
 ```sh
 python3 "$scripts/ask.py" "$checkout" --rev HEAD --seed renderPreview "Where is renderPreview called before saving?"

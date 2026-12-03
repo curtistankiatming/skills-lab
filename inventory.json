@@ -739,12 +739,12 @@
     {
       "path": "skills/repo-trace/SHA256SUMS",
       "bytes": 1172,
-      "sha256": "8e7b6c1dd157a2683e9f94e50fb5410003d7c559b9f7ff5ec4556b2259d36227"
+      "sha256": "87fdf2e7cdcf7eb1a0e9f82d0b2dbb96c15d75a0f639d5bd0a3c3f362415195e"
     },
     {
       "path": "skills/repo-trace/SKILL.md",
-      "bytes": 2883,
-      "sha256": "37ef6db5df94958d2e432a7fee1adf4e82fbc9c06b822b57505d21e28e2046d9"
+      "bytes": 2890,
+      "sha256": "919187b478884d56e0f221dbba91200ec76dc59d1f7186a9d4d328b3e4b83c5d"
     },
     {
       "path": "skills/repo-trace/VERSION",
@@ -1169,12 +1169,12 @@
         {
           "path": "skills/repo-trace/SHA256SUMS",
           "bytes": 1172,
-          "sha256": "8e7b6c1dd157a2683e9f94e50fb5410003d7c559b9f7ff5ec4556b2259d36227"
+          "sha256": "87fdf2e7cdcf7eb1a0e9f82d0b2dbb96c15d75a0f639d5bd0a3c3f362415195e"
         },
         {
           "path": "skills/repo-trace/SKILL.md",
-          "bytes": 2883,
-          "sha256": "37ef6db5df94958d2e432a7fee1adf4e82fbc9c06b822b57505d21e28e2046d9"
+          "bytes": 2890,
+          "sha256": "919187b478884d56e0f221dbba91200ec76dc59d1f7186a9d4d328b3e4b83c5d"
         },
         {
           "path": "skills/repo-trace/VERSION",
