@@ -1,6 +1,6 @@
 # Skills Lab catalog
 
-The 3.3.0 source candidate contains fifteen installable skills and one example in [examples/](examples/README.md). The [inventory](inventory.json) records every tracked file's size and SHA-256. See [rights](RIGHTS.md).
+Collection 3.3.0 contains fifteen installable skills and one example in [examples/](examples/README.md). The [inventory](inventory.json) records every tracked file's size and SHA-256. See [rights](RIGHTS.md).
 
 | Folder | Use when | Boundary | Entry point |
 | --- | --- | --- | --- |

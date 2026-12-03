@@ -6,7 +6,7 @@ Seven development-discipline skills cover everyday coding. They help an agent de
 
 Each skill is a folder with a `SKILL.md` in the common Agent Skills format (only `name` and `description` frontmatter), so the same files work in Claude, Codex, Hermes and plain-prompt local models. To run Repo Trace, the host must also be able to execute Git and Python 3.11+ with SQLite FTS5.
 
-The 3.3.0 source candidate adds Repo Trace 0.2.4. The latest issued release is [v3.2.0](https://github.com/curtistankiatming/skills-lab/releases/tag/v3.2.0). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
+Version 3.3.0 adds Repo Trace 0.2.4. Released versions are on the [Releases page](https://github.com/curtistankiatming/skills-lab/releases). The collection uses the MIT licence. [Rights and attribution](RIGHTS.md)
 
 ## Choose a skill
 
