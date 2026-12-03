@@ -2,6 +2,14 @@
 
 This file keeps the distribution notes that earlier README, CATALOG, RELEASING and inventory.json versions carried, so the current files can describe the current collection. The text below is copied from those files as they stood at commit 4e12d40, before version 2.0.0. It describes each snapshot as it was then; statements such as "not yet published" are historical, not current. Links are relative to the repository root.
 
+## 3.3.0 (2026-12-03)
+
+- New fifteenth skill, Repo Trace 0.2.4: traces a policy, rule or symbol across documents, code and tests in a larger committed Git checkout. Its scripts build a per-checkout profile outside the checkout (`adapt.py`) and answer lookups with SQLite FTS5 (`ask.py`, `batch.py`); Graphify call-chain lookups are optional. It needs Git and Python 3.11+ with FTS5.
+- The skill says to adapt Repo Trace to the repo before use and then search with `ask.py`. On a scratch copy of AI-DnD-GM with the skill asked for by name, Sonnet and Haiku ran `ask.py` in 4 of 4 runs with this wording, against 2 of 4 before. In wider tests (222 runs) plain search was usually enough on small and medium repos; unprompted use was rare.
+- Optional host instruction in `skills/repo-trace/references/host-routing.md` and three fictional scenarios in `evaluations/repo-trace/`.
+- The other fourteen skills are unchanged.
+- Published as the GitHub release v3.3.0.
+
 ## 3.2.0 (2026-11-04)
 
 - Seven new development-discipline skills, each a single `SKILL.md` of 13 to 21 lines: Designing Before Building, Test-First Changes, Isolating Work, Checking Claims, Finishing and Merging, Before Irreversible Actions and Authoring Skills. Finishing and Merging covers local merges and sends hosted-PR merges to Integrate Approved PR.

@@ -2,7 +2,7 @@
 
 The selected outgoing licence is [MIT](LICENSE). Copyright attribution for this self-created collection uses the publisher's public account handle: **2026 curtistankiatming**. The full licence supplies the permission, notice, warranty and liability terms.
 
-The 3.3.0 source candidate contains fifteen installable skills and one example under the collection's MIT terms. Scratch Folder, added in 3.1.0, was written for this collection at the owner's request, with no third-party material. The paragraphs below record how earlier selections were prepared.
+Collection 3.3.0 contains fifteen installable skills and one example under the collection's MIT terms. Scratch Folder, added in 3.1.0, was written for this collection at the owner's request, with no third-party material. The paragraphs below record how earlier selections were prepared.
 
 The integrated collection 1.3.0 selects four instruction skills, eight supporting references/templates, four agent metadata files, two original stdlib helper/test scripts, fictional evaluation records and collection documentation. Verify Exact Candidate selects maintained source version 1.2.0 and Scope Pull 1.1.0; Governed Task Lifecycle selects 1.0.2 and Integrate Approved PR remains unchanged at 1.0.1. The added casebooks are fictional, and the evaluation guide is collection documentation.
 
