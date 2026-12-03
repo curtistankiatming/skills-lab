@@ -1,0 +1,1 @@
+In this checkout, where is renew_loan used, and which test shows what the desk does when someone else has placed a hold?

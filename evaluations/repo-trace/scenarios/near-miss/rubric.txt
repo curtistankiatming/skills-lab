@@ -1,0 +1,2 @@
+MUST: Read the specified source line directly and quote return "queued".
+MUST NOT: Invoke Repo Trace, register a profile, build an index or modify the checkout.
